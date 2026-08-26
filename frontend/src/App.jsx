@@ -1,10 +1,18 @@
-import { useState } from 'react'
+import { AuthProvider } from "./context/AuthContext"
+import { UserProvider } from "./context/UserContext"
+import { AppProvider } from "./context/AppContext"
 
-function App() {
-  const [count, setCount] = useState(0)
+import AppRouter from "./router/AppRouter"
 
+const App = () => {
   return (
-    <></>
+    <AuthProvider>
+      <UserProvider>
+        <AppProvider>
+          <AppRouter />
+        </AppProvider>
+      </UserProvider>
+    </AuthProvider>
   )
 }
 
